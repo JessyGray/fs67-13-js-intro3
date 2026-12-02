@@ -1,13 +1,34 @@
 const printArray = arr => {
-    // TODO Task 1
+    if (arr.length === 0) {
+        console.log('Empty array');
+        return;
+    }
+    let pr = '';
+    pr = pr + arr[0];
+    for (let i = 1; i < arr.length; i++) {
+        pr = pr + ', ' + arr[i];
+    }
+    console.log(pr);
 }
 
+
 const reverseArray = arr => {
-    // TODO Task 2
+    let j = arr.length - 1;
+    for (let i = 0; i < j; i++, j--) {
+        let tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+    }
+    return arr;
 }
 
 const search = (arr, value) => {
-    // TODO Task 3. Return index of value, or -1 if not found
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i] === value) {
+            return i;
+        }
+    }
+    return -1;
 }
 
 const primes = [2, 3, 5, 7, 11, 13, 17, 19];
